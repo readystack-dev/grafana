@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "grafana",
-  "image": "readystack/grafana:v13.3.2-CE-ubuntu24.04-r1",
+  "image": "readystack/grafana:v13.3.2-CE-ubuntu24.04-r2",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/grafana/grafana",
@@ -22,12 +22,12 @@
       ],
       "_note": "FILESYSTEM-asset materialization (NOT a go:embed). The backend `go build ./pkg/cmd/grafana` needs NO codegen (themes_generated.go is committed; embed.go only embeds cue.mod; pkg/services/frontend/index.go embeds committed *.html) \u2014 VERIFIED: a plain backend build with zero vendor_build produces a working binary. But the SERVER REFUSES TO BOOT without public/build (setting.go validateStaticRootPath os.Stat(StaticRootPath/build) fatal-errors if missing), so vendor_build exists solely to produce the frontend assets in-tree. Ordered: (1) `corepack enable` activates yarn@4.11.0 (package.json packageManager); (2) `yarn install --immutable` honors yarn.lock (3156 pkgs, +~390MiB node_modules, ~2min \u2014 VERIFIED exit 0 on <redacted: internal host> node:24-bookworm, only benign peer-dep/disabled-build-script warnings); (3) `yarn run build` = Makefile build-js target = two NODE_ENV=production webpack passes (`nx exec -- webpack --config scripts/webpack/webpack.prod.js` then `&& yarn build:react19` with --env react19=1), emitting public/build/ (the production bundle + assets-manifest.json that webassets.go reads). NODE_OPTIONS=--max-old-space-size=6144 caps the V8 heap so the webpack pass does not blow past <redacted: internal host>'s RAM+swap (the build is the heaviest in the fleet \u2014 see open risks). node_version 24 == .nvmrc v24.11.0 (engines `>= 22 <25`); `nodejs` in tooling triggers render_l009_kit's nodesource setup_24.x install + corepack. Do NOT add make/yarn/corepack to tooling beyond nodejs \u2014 render apt-installs git/ca-certs/curl/gnupg/make and node+corepack from the nodejs marker. After this, render runs `go get <dep_bumps> && go mod tidy -e && go mod vendor && rm -rf node_modules`; public/ (incl. public/build) is a main-module non-Go directory that go mod vendor does NOT touch and the `rm -rf node_modules` does NOT remove, so it survives into the offline build stage's /src and is COPY'd forward via offline_stage_copies. The offline `go build ./pkg/cmd/grafana` then compiles the now-frontend-complete tree with zero network. VERIFIED LIVE on <redacted: internal host>: yarn install + yarn run build -> public/build/assets-manifest.json present.",
       "node_dist": {
-        "version": "24.22.3",
-        "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2"
+        "version": "24.23.0",
+        "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a"
       }
     },
-    "source_date_epoch": 1795544548,
-    "source_date_epoch_provenance": "the time release v13.3.2-CE-ubuntu24.04-r1 was cut (2026-11-24T18:22:28Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b8e90ef2a99c, dated 2026-11-24T17:57:31Z (source.commit_epoch).",
+    "source_date_epoch": 1796095319,
+    "source_date_epoch_provenance": "the time release v13.3.2-CE-ubuntu24.04-r2 was cut (2026-12-01T03:21:59Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b8e90ef2a99c, dated 2026-11-24T17:57:31Z (source.commit_epoch).",
     "commit": "b8e90ef2a99c8629339e7233a7a813456d87c075",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1795543051

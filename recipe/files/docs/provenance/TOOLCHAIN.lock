@@ -34,7 +34,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1214,
+  "chain_id": 1317,
   "dep_bumps": [
     {
       "module": "github.com/apache/thrift",
@@ -75,6 +75,11 @@
       "module": "github.com/go-jose/go-jose/v4",
       "to": "v4.1.6",
       "why": "GHSA-mgcc-cww5-fp2q / CVE-2026-116587 (high, published 2026-10-27): github.com/go-jose/go-jose/v4 v4.1.4 -> v4.1.6 (scripts/cve-floor.py)"
+    },
+    {
+      "module": "github.com/openfga/openfga",
+      "to": "v1.23.0",
+      "why": "GHSA-637h-v79h-mvqf: github.com/openfga/openfga v1.18.3 -> 1.23.0"
     }
   ],
   "expected_residuals": [],
@@ -115,9 +120,9 @@
     "go_version_required": "1.27.3",
     "ref": "v13.3.2",
     "repo": "https://github.com/grafana/grafana",
-    "source_date_epoch": 1795544548,
+    "source_date_epoch": 1796095319,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v13.3.2-CE-ubuntu24.04-r1 was cut (2026-11-24T18:22:28Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b8e90ef2a99c, dated 2026-11-24T17:57:31Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v13.3.2-CE-ubuntu24.04-r2 was cut (2026-12-01T03:21:59Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b8e90ef2a99c, dated 2026-11-24T17:57:31Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "corepack enable",
@@ -126,8 +131,8 @@
         "test -f public/build/assets-manifest.json && echo 'frontend build present'"
       ],
       "node_dist": {
-        "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
-        "version": "24.22.3"
+        "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+        "version": "24.23.0"
       },
       "node_version": "24",
       "tooling": [
