@@ -1,4 +1,4 @@
-# Provenance — Grafana (`v13.3.2-CE-ubuntu24.04-r2`)
+# Provenance — Grafana (`v13.3.2-CE-ubuntu24.04-r3`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-go`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796095319` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796190702` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/grafana:v13.3.2-CE-ubuntu24.04-r2` — index digest `sha256:d68cec242fd2766cccad04f5210f21d081d5dca832b1e19cf5567ae5f881d7ee` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:3159d591dcc04810066471fa271a005ecd4e888695a74b9403555c104e5919a8` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/grafana:v13.3.2-CE-ubuntu24.04-r3` — index digest `sha256:9561ff48f0146c39efac1d27b6f14bb426bbc391c4aebcd83677c82a8d1ba2b6` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:9867d6e7194710b6065f683e49fa4c4f3f505c70f75ae2ee6c98d5dbe2b5ce1e` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/grafana:v13.3.2-CE-ubuntu24.04-r2`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/grafana:v13.3.2-CE-ubuntu24.04-r3`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r2.trail.json`, published beside this archive and signed with the release key (`ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r2.trail.json.sigstore`), and readable at https://readystack.dev/products/grafana/trail/v13.3.2-CE-ubuntu24.04-r2.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r3.trail.json`, published beside this archive and signed with the release key (`ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r3.trail.json.sigstore`), and readable at https://readystack.dev/products/grafana/trail/v13.3.2-CE-ubuntu24.04-r3.
 

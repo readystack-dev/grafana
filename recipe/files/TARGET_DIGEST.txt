@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:3159d591dcc04810066471fa271a005ecd4e888695a74b9403555c104e5919a8
-config_digest=sha256:d7b1bee18977523653a619437e3f846c680c99f5a0f2054c35ce177bfad999f4
-tag=readystack/grafana:v13.3.2-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:9867d6e7194710b6065f683e49fa4c4f3f505c70f75ae2ee6c98d5dbe2b5ce1e
+config_digest=sha256:4c49975cc9829721b54b02f29d87d0a7cdd7ff913db56627a5ab50ae9a68b865
+tag=readystack/grafana:v13.3.2-CE-ubuntu24.04-r3
 probe_port=3000
 probe_path=/api/health
 probe_timeout=180

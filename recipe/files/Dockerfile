@@ -3,7 +3,7 @@
 FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build_grafana
 WORKDIR /src
 COPY vendored/grafana-src/ .
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796095319
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796190702
 RUN go build -trimpath -ldflags='-s -w -X main.version=13.3.2' -o /grafana ./pkg/cmd/grafana && /grafana --version && \
     { readelf -lW /grafana | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /grafana | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /grafana.needs
 # rs-probe: the HEALTHCHECK helper (standard library only, from the kit's rs-probe.go)
@@ -11,11 +11,11 @@ FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e13857
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796095319
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796190702
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796095319
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796190702
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'grafana:x:472:472::/usr/share/grafana:/bin/sh\n' >> /rootfs/etc/passwd && printf 'grafana:x:472:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/usr/share/grafana /rootfs/var/lib/grafana /rootfs/var/lib/grafana/plugins /rootfs/var/log/grafana /rootfs/etc/grafana /rootfs/etc/grafana/provisioning /rootfs/etc/grafana/provisioning/datasources /rootfs/etc/grafana/provisioning/dashboards /rootfs/etc/grafana/provisioning/notifiers /rootfs/etc/grafana/provisioning/plugins /rootfs/etc/grafana/provisioning/access-control /rootfs/etc/grafana/provisioning/alerting && chown -R 472:472 /rootfs/usr/share/grafana /rootfs/var/lib/grafana /rootfs/var/lib/grafana/plugins /rootfs/var/log/grafana /rootfs/etc/grafana /rootfs/etc/grafana/provisioning /rootfs/etc/grafana/provisioning/datasources /rootfs/etc/grafana/provisioning/dashboards /rootfs/etc/grafana/provisioning/notifiers /rootfs/etc/grafana/provisioning/plugins /rootfs/etc/grafana/provisioning/access-control /rootfs/etc/grafana/provisioning/alerting
@@ -40,7 +40,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796095319
+ARG SOURCE_DATE_EPOCH=1796190702
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin GF_PATHS_HOME=/usr/share/grafana GF_PATHS_DATA=/var/lib/grafana GF_PATHS_LOGS=/var/log/grafana GF_PATHS_PLUGINS=/var/lib/grafana/plugins GF_PATHS_PROVISIONING=/etc/grafana/provisioning PATH=/usr/share/grafana/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
@@ -48,7 +48,7 @@ LABEL com.readystack.license.disclosure="This image includes Grafana (https://gi
 LABEL org.opencontainers.image.title="Grafana"
 LABEL org.opencontainers.image.description="Grafana provides a unified observability platform for visualizing metrics and logs. It enables teams to monitor system health and troubleshoot issues through customizable, real-time dashboards."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/grafana"
-LABEL org.opencontainers.image.version="v13.3.2-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.version="v13.3.2-CE-ubuntu24.04-r3"
 LABEL org.opencontainers.image.revision="b8e90ef2a99c8629339e7233a7a813456d87c075"
 LABEL readystack.upstream.source="https://github.com/grafana/grafana"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/grafana"

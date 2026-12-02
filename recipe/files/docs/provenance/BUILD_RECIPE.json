@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "grafana",
-  "image": "readystack/grafana:v13.3.2-CE-ubuntu24.04-r2",
+  "image": "readystack/grafana:v13.3.2-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/grafana/grafana",
@@ -26,8 +26,8 @@
         "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a"
       }
     },
-    "source_date_epoch": 1796095319,
-    "source_date_epoch_provenance": "the time release v13.3.2-CE-ubuntu24.04-r2 was cut (2026-12-01T03:21:59Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b8e90ef2a99c, dated 2026-11-24T17:57:31Z (source.commit_epoch).",
+    "source_date_epoch": 1796190702,
+    "source_date_epoch_provenance": "the time release v13.3.2-CE-ubuntu24.04-r3 was cut (2026-12-02T05:51:42Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b8e90ef2a99c, dated 2026-11-24T17:57:31Z (source.commit_epoch).",
     "commit": "b8e90ef2a99c8629339e7233a7a813456d87c075",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1795543051
