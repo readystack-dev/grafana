@@ -19,6 +19,16 @@
       "min_version": "2.39-0ubuntu8.12",
       "package": "libc6",
       "reason": "CVE-2026-18374, CVE-2026-84243, CVE-2026-8674, CVE-2026-86805 \u2026: libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
     }
   ],
   "binaries_from_component_images": [],
@@ -34,7 +44,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1338,
+  "chain_id": 1427,
   "dep_bumps": [
     {
       "module": "github.com/apache/thrift",
@@ -120,9 +130,9 @@
     "go_version_required": "1.27.3",
     "ref": "v13.3.2",
     "repo": "https://github.com/grafana/grafana",
-    "source_date_epoch": 1796190702,
+    "source_date_epoch": 1796332952,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v13.3.2-CE-ubuntu24.04-r3 was cut (2026-12-02T05:51:42Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b8e90ef2a99c, dated 2026-11-24T17:57:31Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v13.3.2-CE-ubuntu24.04-r4 was cut (2026-12-03T21:22:32Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit b8e90ef2a99c, dated 2026-11-24T17:57:31Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "corepack enable",

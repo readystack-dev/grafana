@@ -6,13 +6,13 @@
 
 # Grafana: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/grafana:v13.3.2-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/grafana:v13.3.2-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v13.3.2-CE-ubuntu24.04-r3](https://github.com/readystack-dev/grafana/releases/tag/v13.3.2-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/grafana:v13.3.2-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/grafana/tags), manifest digest `sha256:9867d6e7194710b6065f683e49fa4c4f3f505c70f75ae2ee6c98d5dbe2b5ce1e`
+- Release: [v13.3.2-CE-ubuntu24.04-r4](https://github.com/readystack-dev/grafana/releases/tag/v13.3.2-CE-ubuntu24.04-r4)
+- Image: [`docker.io/readystack/grafana:v13.3.2-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/grafana/tags), manifest digest `sha256:71235f8581248d4305a5852299eb3064e1e49947e81780cef1d3b0b1cf941cc9`
 - Product page: https://readystack.dev/products/grafana
 - Source and build recipe: https://readystack.dev/products/grafana/recipe
-- Build trail: https://readystack.dev/products/grafana/trail/v13.3.2-CE-ubuntu24.04-r3
+- Build trail: https://readystack.dev/products/grafana/trail/v13.3.2-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=grafana
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/grafana/grafana,
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 12 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`grafana`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/grafana.
@@ -45,7 +45,7 @@ Grafana is distributed under its upstream licence (AGPL-3.0-only); the kit conta
 
 ## Download
 
-From the [v13.3.2-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/grafana/releases/tag/v13.3.2-CE-ubuntu24.04-r3): `ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r3.tar.gz` (767.8 MB), SHA-256 `c3d6e58cebd44c5bc7eb916272cf4b62e1684556b089f05d630f8cbdd7468778`.
+From the [v13.3.2-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/grafana/releases/tag/v13.3.2-CE-ubuntu24.04-r4): `ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r4.tar.gz` (767.8 MB), SHA-256 `2827fec885062f0eeffb26e1ae64f6f93b7228945d9853f4202a6efd7828e872`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r4.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r3.tar.gz
-cd v13.3.2-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r4.tar.gz
+cd v13.3.2-CE-ubuntu24.04-r4
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-grafana-v13.3.2-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
